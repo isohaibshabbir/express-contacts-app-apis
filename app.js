@@ -4,6 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var cors = require('cors')
+const mongoose = require("mongoose");
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -11,6 +12,14 @@ var contactRouter = require('./routes/contacts');
 
 var app = express();
 app.use(cors());
+
+// MongoDB connection
+mongoose.connect("mongodb://127.0.0.1:27017/contactsDB", {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => console.log("✅ Connected to MongoDB"))
+.catch((err) => console.error("❌ MongoDB connection error:", err));
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
